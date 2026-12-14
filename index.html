@@ -268,7 +268,7 @@ function route() {
     await liff.init({ liffId: CFG.LIFF_ID }); liffReady = true;
     let p = null; try { p = JSON.parse(sessionStorage.getItem('pending') || 'null'); sessionStorage.removeItem('pending'); } catch (e) {}
     if (p && liff.isLoggedIn() && isl(p.id)) { passed(isl(p.id), p.g, p.r); sendToLine(isl(p.id), p.g, p.r); return; }
-    if (!location.hash) home();
+    route();
   } catch (e) { console.error(e); }
 })();
 }
