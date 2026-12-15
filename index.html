@@ -2,20 +2,22 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>瀬戸内の島クイズ（試作）</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
 <script src="config.js"></script>
 </head><body>
 <style>
+@font-face{font-family:"Senobi Gothic";font-weight:400;font-display:swap;src:url(fonts/senobi-regular.woff2) format("woff2")}
+@font-face{font-family:"Senobi Gothic";font-weight:500;font-display:swap;src:url(fonts/senobi-medium.woff2) format("woff2")}
+@font-face{font-family:"Senobi Gothic";font-weight:700;font-display:swap;src:url(fonts/senobi-bold.woff2) format("woff2")}
+
 /* VOICE everyday: a ferry-ticket style quiz people take on the island
    IDEA a ticket booklet: grade tabs, island tickets, a stamp card
    PICTURE 菊地さんの島カードの絵 as the banner and certificate
    COLOUR paper white, sea blue #1d5f86, hanko red #c23b2e, ink #18303f
-   TYPE Kaisei Decol display + Zen Kaku Gothic New text
+   TYPE Senobi Gothic (MODI, M+ derived) for display and text
    LAYOUT one narrow column: brand, notice, grade tabs, islands by area, stamp card */
 :root{--bg:#eef2f3;--paper:#fff;--ink:#18303f;--muted:#5d7280;--sea:#1d5f86;--sea-soft:#dce9f1;--hanko:#c23b2e;--line:#cdd8de;--ok:#2e7d4f;--ng:#b3402f;--warn:#9a6a00;--warn-bg:#fff6dc;
---display:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;--body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+--display:"Senobi Gothic","Hiragino Sans","Yu Gothic",sans-serif;--body:"Senobi Gothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a21;--paper:#16242d;--ink:#e3ecf0;--muted:#9db0bb;--sea:#6fb1d8;--sea-soft:#1d3442;--hanko:#ec6a5c;--line:#2b404c;--ok:#6cc592;--ng:#f08a7a;--warn:#f1c560;--warn-bg:#3a3214;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f1a21;--paper:#16242d;--ink:#e3ecf0;--muted:#9db0bb;--sea:#6fb1d8;--sea-soft:#1d3442;--hanko:#ec6a5c;--line:#2b404c;--ok:#6cc592;--ng:#f08a7a;--warn:#f1c560;--warn-bg:#3a3214;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
